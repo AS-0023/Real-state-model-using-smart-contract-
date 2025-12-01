@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Aditya Estates</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #1f2b38;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 50px;
+    }
+
+    .logo {
+      font-size: 2rem;
+      color: #00e6e6;
+      margin-bottom: 10px;
+    }
+
+    .login-box {
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 25px;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 350px;
+    }
+
+    .form-control {
+      margin-bottom: 15px;
+    }
+
+    .btn-login {
+      background-color: #00e6e6;
+      color: #000;
+    }
+
+    .btn-login:hover {
+      background-color: #00b3b3;
+    }
+
+    .register-link a {
+      color: #00e6e6;
+      text-decoration: none;
+    }
+
+    .register-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="logo">Aditya Estates</div>
+
+  <div class="login-box">
+    <h3 class="text-center">Login</h3>
+    <form id="loginForm">
+      <input type="email" id="loginEmail" class="form-control" placeholder="Email" required />
+      <input type="password" id="loginPassword" class="form-control" placeholder="Password" required />
+      <button type="submit" class="btn btn-login w-100">Login</button>
+    </form>
+    <p class="text-center mt-3 register-link">
+      Don't have an account? <a href="register.html">Sign up</a>
+    </p>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const loginEmail = document.getElementById("loginEmail").value;
+      const loginPassword = document.getElementById("loginPassword").value;
+
+      const storedEmail = sessionStorage.getItem("email");
+      const storedPassword = sessionStorage.getItem("password");
+
+      if (loginEmail === storedEmail && loginPassword === storedPassword) {
+        sessionStorage.setItem("isLoggedIn", "true");
+        alert("Login successful!");
+        window.location.href = "index.html";
+      } else {
+        alert("Invalid email or password!");
+      }
+    });
+  </script>
+
+</body>
+
+</html>
